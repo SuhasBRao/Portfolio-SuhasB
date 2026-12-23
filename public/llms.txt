@@ -1,0 +1,40 @@
+# Suhas B Rao
+
+> Senior Software Engineer at Perfaware India Private Limited (Bengaluru, India) specializing in IBM Sterling OMS, Angular micro frontends, Java/Spring Boot, and AI-driven automation for global retail brands.
+
+## Overview
+- **Name:** Suhas B Rao
+- **Current Role:** Senior Software Engineer, Perfaware India Private Limited (Jul 2026 – Present)
+- **Location:** Bengaluru, India
+- **Experience:** ~4 years in enterprise order management and supply chain engineering
+- **Retail Brands Delivered For:** Lululemon, Eileen Fisher, Farmacias Guadalajara, Delsol Woolworth
+- **Website:** https://www.suhasbrao.in/
+- **GitHub:** https://github.com/SuhasBRao
+- **LinkedIn:** https://www.linkedin.com/in/suhasbrao/
+- **Email:** suhas.b.rao.mail@gmail.com
+
+## Recognition & Awards
+- **Trailblazing Innovator** (Jan 2026) — Perfaware award for innovation in IBM Sterling Store Engagement and Call Center.
+- **1st Place, 2024 Annual Hackathon** (Dec 2024) — Engineered an AI chat assistant for IBM Next Gen Call Center using an open-source Llama LLM.
+- **Rookie of the Year** (Jan 2024) — Exceptional client delivery and rapid adoption of the IBM Sterling ecosystem.
+- **3rd Place, 2023 Annual Hackathon** (Dec 2023) — Designed a B2B product customization use case for Salesforce.
+
+## Selected Projects & Case Studies
+- **Intelligent Sterling OMS Comparison Tool** (`Python`, `IBM Watsonx Orchestrate`, `n8n`, `Docker`, `SSH`): Multi-core comparison engine processing 400+ Sterling OMS configuration files (60MB+ XML), paired with a context-aware AI summary agent that flags risk profiles (such as deletions) and produces stakeholder-ready semantic summaries.
+- **OMOC mTLS Proxy Connector** (`Node.js`, `Docker`, `OpenSSL`): Containerized mutual TLS proxy enabling developers to run local UI builds against live IBM Sterling QA/UAT APIs across WSL, Linux, and macOS.
+- **Call Center AI Assistant** (`Llama LLM`, `Angular`, `Java`, `Spring Boot`, `Sterling OMS`): Conversational AI assistant integrated with IBM Next Gen Call Center. Winner of 1st Place at the 2024 Annual Hackathon.
+- **Next Gen Store & Call Center Enhancements** (`Angular`, `TypeScript`, `Java`, `Oracle`, `DB2`, `Datadog`, `Splunk`): Shipped Order Preview, Customer Wishlist, and Favourites (+20% agent productivity); re-engineered batch picking by style number; traced and resolved an OOB API `FOR UPDATE` DB lock contention issue for Lululemon.
+
+## Experience
+- **Senior Software Engineer** — Perfaware India Private Limited (Jul 2026 – Present)
+- **Software Engineer** — Perfaware India Private Limited (Jun 2024 – Jun 2026)
+- **Software Engineer Trainee** — Perfaware India Private Limited (Jan 2023 – Jun 2024)
+
+## Education
+- **B.E., Electronics and Communication** — JSS Science and Technology University, Mysuru (formerly SJCE), 2018 – 2022, CGPA 8.80.
+
+## Core Skills
+- **Enterprise OMS:** IBM Sterling OMS, Store Engagement, Next Gen Call Center, Micro Frontends, CDT workflows
+- **Languages & Frameworks:** Java, TypeScript, Angular, Spring Boot, Node.js
+- **Data, Cloud & Tooling:** Oracle, DB2, AWS (EC2, S3, RDS), Docker, OpenSSL, Git, GitHub
+- **AI, Automation & Observability:** IBM Watsonx Orchestrate, WatsonX Agent Development Toolkit, Llama LLMs, n8n, Datadog, Splunk

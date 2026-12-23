@@ -1,0 +1,353 @@
+<div class="page">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" (click)="closeMobileMenu()">
+        <span class="brand-mark" aria-hidden="true">SB</span>
+        <span class="brand-name">{{ profile.name }}</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="theme-btn"
+          (click)="theme.toggle()"
+          [attr.aria-label]="theme.ariaLabel()"
+          [attr.aria-pressed]="!theme.isLight()"
+        >
+          @if (theme.isLight()) {
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          } @else {
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" />
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+            </svg>
+          }
+          <span class="theme-text">{{ theme.label() }}</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-btn"
+          (click)="toggleMobileMenu()"
+          [attr.aria-expanded]="mobileMenuOpen()"
+          aria-controls="mobile-nav"
+          aria-label="Toggle navigation menu"
+        >
+          @if (mobileMenuOpen()) {
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          } @else {
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          }
+        </button>
+      </div>
+    </div>
+
+    @if (mobileMenuOpen()) {
+      <nav id="mobile-nav" class="nav-mobile" aria-label="Mobile navigation">
+        <a href="#work" (click)="closeMobileMenu()">Work</a>
+        <a href="#experience" (click)="closeMobileMenu()">Experience</a>
+        <a href="#capabilities" (click)="closeMobileMenu()">Capabilities</a>
+        <a href="#contact" (click)="closeMobileMenu()">Contact</a>
+      </nav>
+    }
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>{{ currentFocus() }}</span>
+          </div>
+
+          <h1 class="hero-title">
+            Building enterprise systems that feel effortless — and AI agents that ship.
+          </h1>
+
+          <p class="hero-lead">
+            I’m <strong>{{ profile.name }}</strong>, a <strong>{{ profile.title }}</strong> at
+            <a class="inline-link" href="https://www.perfaware.com/" target="_blank" rel="noopener noreferrer">Perfaware</a>
+            in {{ profile.location }}. I build and customize <strong>IBM Sterling OMS</strong>,
+            <strong>Angular micro frontends</strong>, and <strong>AI automation</strong> for global
+            retail teams.
+          </p>
+
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#work">Explore selected work</a>
+            <a class="btn btn-secondary" href="#contact">Get in touch</a>
+          </div>
+
+          <div class="brands-row" aria-label="Retail brands delivered for">
+            <span class="brands-label">Delivered for</span>
+            <span class="brand-chip">Lululemon</span>
+            <span class="brand-chip">Eileen Fisher</span>
+            <span class="brand-chip">Farmacias Guadalajara</span>
+            <span class="brand-chip">Delsol Woolworth</span>
+          </div>
+        </div>
+
+        <aside class="hero-visual" aria-label="Profile overview">
+          <div class="portrait-card">
+            <img
+              [src]="profile.avatarUrl"
+              [alt]="profile.name"
+              width="240"
+              height="240"
+              class="portrait"
+            />
+            <div class="portrait-meta">
+              <strong>{{ profile.name }}</strong>
+              <span>{{ profile.title }} · Perfaware India</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="container">
+        <div class="stats-strip" role="list" aria-label="Quick highlights">
+          @for (stat of stats; track stat.label) {
+            <div class="stat-cell" role="listitem">
+              <span class="stat-value">{{ stat.value }}</span>
+              <span class="stat-label">{{ stat.label }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED WORK / CASE STUDIES -->
+    <section id="work" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Selected work</h2>
+            <p class="section-sub">
+              Real systems framed by the problem, technical approach, and outcome.
+            </p>
+          </div>
+          <span class="results-count" aria-live="polite">{{ resultsLabel() }}</span>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter case studies by category">
+          @for (cat of categories; track cat) {
+            <button
+              type="button"
+              class="filter-pill"
+              [class.active]="selectedCategory() === cat"
+              [attr.aria-pressed]="selectedCategory() === cat"
+              (click)="selectCategory(cat)"
+            >
+              {{ cat }}
+            </button>
+          }
+        </div>
+
+        <div class="studies-list">
+          @for (study of filteredStudies(); track study.id) {
+            <article class="study-card" [class.expanded]="expandedStudyId() === study.id">
+              <div class="study-top">
+                <div class="study-meta-row">
+                  <span class="study-eyebrow">{{ study.eyebrow }}</span>
+                  @if (study.recognition) {
+                    <span class="recognition-chip">{{ study.recognition }}</span>
+                  }
+                </div>
+                <h3 class="study-title">{{ study.title }}</h3>
+                <p class="study-summary">{{ study.summary }}</p>
+              </div>
+
+              <div class="study-footer">
+                <div class="tech-list" aria-label="Technologies used">
+                  @for (t of study.tech; track t) {
+                    <span class="tech-chip">{{ t }}</span>
+                  }
+                </div>
+
+                <button
+                  type="button"
+                  class="expand-btn"
+                  (click)="toggleStudy(study.id)"
+                  [attr.aria-expanded]="expandedStudyId() === study.id"
+                  [attr.aria-controls]="'details-' + study.id"
+                >
+                  {{ expandedStudyId() === study.id ? 'Hide case study' : 'Read case study' }}
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    [class.rotated]="expandedStudyId() === study.id"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+              </div>
+
+              @if (expandedStudyId() === study.id) {
+                <div [id]="'details-' + study.id" class="study-details">
+                  <div class="detail-col">
+                    <h4>Problem</h4>
+                    <p>{{ study.problem }}</p>
+                  </div>
+                  <div class="detail-col">
+                    <h4>Approach</h4>
+                    <p>{{ study.approach }}</p>
+                  </div>
+                  <div class="detail-col">
+                    <h4>Outcome</h4>
+                    <p>{{ study.outcome }}</p>
+                  </div>
+                </div>
+              }
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & RECOGNITION -->
+    <section id="experience" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Experience &amp; recognition</h2>
+            <p class="section-sub">
+              Shipping production customizations for enterprise retail and call center operations.
+            </p>
+          </div>
+        </div>
+
+        <div class="exp-layout">
+          <div class="timeline">
+            @for (item of experience; track item.id) {
+              <article class="role-card">
+                <div class="role-head">
+                  <div>
+                    <h3 class="role-title">{{ item.role }}</h3>
+                    <p class="role-company">{{ item.company }} · {{ item.location }}</p>
+                  </div>
+                  <span class="role-period">{{ item.period }}</span>
+                </div>
+                <p class="role-summary">{{ item.summary }}</p>
+                <ul class="role-list">
+                  @for (point of item.highlights; track point) {
+                    <li>{{ point }}</li>
+                  }
+                </ul>
+                <div class="tech-list">
+                  @for (tag of item.focus; track tag) {
+                    <span class="tech-chip">{{ tag }}</span>
+                  }
+                </div>
+              </article>
+            }
+          </div>
+
+          <aside class="recognition-panel" aria-label="Awards and education">
+            <h3 class="panel-title">Awards &amp; recognition</h3>
+            @for (award of recognitions; track award.id) {
+              <div
+                class="award-card"
+                [class.gold]="award.tier === 'first'"
+                [class.accent]="award.tier === 'award'"
+              >
+                <div class="award-top">
+                  <span class="award-place">{{ award.place }}</span>
+                  <span class="award-date">{{ award.date }}</span>
+                </div>
+                <strong class="award-project">{{ award.project }}</strong>
+                <span class="award-event">{{ award.event }}</span>
+              </div>
+            }
+            <div class="edu-note">
+              <span class="award-event">Education · {{ education.period }}</span>
+              <strong>{{ education.degree }}</strong>
+              <span class="award-event">{{ education.institution }}</span>
+              <span class="edu-score">{{ education.score }}</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPABILITIES -->
+    <section id="capabilities" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Capabilities</h2>
+            <p class="section-sub">
+              The core stack I rely on to take ideas from workflow design to production.
+            </p>
+          </div>
+        </div>
+
+        <div class="cap-grid">
+          @for (group of capabilities; track group.id) {
+            <article class="cap-card">
+              <h3>{{ group.title }}</h3>
+              <p>{{ group.description }}</p>
+              <div class="tech-list">
+                @for (skill of group.skills; track skill) {
+                  <span class="tech-chip">{{ skill }}</span>
+                }
+              </div>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <h2 class="contact-title">Let’s build something useful together.</h2>
+            <p class="contact-sub">
+              Open to conversations about product engineering, Sterling OMS modernization, and AI agent workflows.
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <button type="button" class="btn btn-primary" (click)="copyEmail()">
+              {{ emailCopied() ? 'Email copied to clipboard' : 'Copy email address' }}
+            </button>
+            <a class="btn btn-secondary" [href]="'mailto:' + profile.email">Open mail app</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>{{ profile.name }} · {{ profile.location }}</span>
+      <div class="footer-links">
+        <a [href]="profile.githubUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a [href]="'mailto:' + profile.email">Email</a>
+      </div>
+    </div>
+  </footer>
+</div>
